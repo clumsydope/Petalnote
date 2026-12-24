@@ -4,12 +4,20 @@
   --font-display: "Fraunces", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
-  --color-paper: #F7F6F2;
-  --color-surface: #FFFFFF;
-  --color-stone: #ECEAE4;
-  --color-line: #DEDCD4;
-  --color-ink: #242422;
-  --color-ink-muted: #66645D;
+  --font-hand: "Caveat", "Segoe Print", "Bradley Hand", cursive;
+  --color-desk-linen: #E8E2D7;
+  --color-cover-purple: #4A3358;
+  --color-cover-purple-deep: #382544;
+  --color-cover-stitch: #7C6190;
+  --color-page-cream: #FCF7EC;
+  --color-page-inset: #F4ECDB;
+  --color-page-line: #E1D7C3;
+  --color-paper: #FCF7EC;
+  --color-surface: #FFFDF8;
+  --color-stone: #F0E8D7;
+  --color-line: #E1D7C3;
+  --color-ink: #262129;
+  --color-ink-muted: #655D66;
   --color-sage: #3F6A58;
   --color-sage-dark: #2F5244;
   --color-sage-soft: #E8F0EC;
@@ -18,8 +26,8 @@
 :root {
   color-scheme: light;
   font-family: var(--font-sans);
-  background-color: #F7F6F2;
-  color: #242422;
+  background-color: #E8E2D7;
+  color: #262129;
 }
 
 html,
@@ -40,35 +48,203 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Tactile stationery paper backgrounds */
+/* Handwritten font scoped strictly to the four main bookmark tabs */
+.font-hand {
+  font-family: var(--font-hand);
+}
+
+/* Woven linen desk surface */
+.desk-linen {
+  background-color: #E7E0D4;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 252, 245, 0.55) 0%, rgba(208, 198, 182, 0.35) 100%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(128, 115, 96, 0.045) 0px,
+      rgba(128, 115, 96, 0.045) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(128, 115, 96, 0.04) 0px,
+      rgba(128, 115, 96, 0.04) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+}
+
+/* Hardcover bound plum-purple bookcloth with SPINE on the RIGHT (desktop) */
+@media (min-width: 768px) {
+  .journal-cover {
+    background-color: #4A3358;
+    background-image:
+      linear-gradient(
+        270deg,
+        #321F3E 0px,
+        #483156 18px,
+        #593E6A 25px,
+        #4A3358 36px,
+        #442E52 100%
+      ),
+      repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.025) 0px,
+        rgba(255, 255, 255, 0.025) 1px,
+        transparent 1px,
+        transparent 3px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.02) 0px,
+        rgba(255, 255, 255, 0.02) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+    box-shadow:
+      0 26px 52px -18px rgba(38, 22, 48, 0.48),
+      0 10px 22px -8px rgba(38, 22, 48, 0.28),
+      inset 0 1px 0 rgba(255, 240, 255, 0.18),
+      inset 0 -2px 4px rgba(24, 13, 30, 0.4);
+  }
+}
+
+/* Faint stitched binding highlight inside the cover lip */
+.journal-stitch {
+  border: 1px dashed rgba(235, 217, 246, 0.34);
+}
+
+/* Open cream cotton notebook page: spine shadow on RIGHT, stacked paper edges on LEFT + bottom */
+.journal-page {
+  background-color: #FCF7EC;
+  background-image:
+    linear-gradient(
+      270deg,
+      rgba(68, 48, 82, 0.14) 0px,
+      rgba(68, 48, 82, 0.05) 14px,
+      rgba(68, 48, 82, 0) 32px
+    );
+  box-shadow:
+    -4px 0 0 -1px #F3EBDA,
+    -5px 0 0 -1px #D8CCB4,
+    -8px 0 0 -2px #EFE5D1,
+    -9px 0 0 -2px #CEBEA2,
+    0 4px 0 -1px #F2E9D7,
+    0 5px 0 -1px #D6C9B1,
+    0 8px 18px -6px rgba(34, 21, 42, 0.28);
+}
+
+@media (max-width: 767px) {
+  .journal-page {
+    background-image: none;
+    box-shadow:
+      0 3px 0 -1px #F1E8D6,
+      0 6px 14px -4px rgba(34, 21, 42, 0.18);
+  }
+}
+
+/* Cutout paper divider bookmark tabs integrated into the LEFT edge of the cream page (desktop) */
+.bookmark-paper-wrap {
+  filter: drop-shadow(-3px 2px 3px rgba(34, 21, 42, 0.18));
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), filter 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bookmark-paper-wrap:hover {
+  filter: drop-shadow(-4px 3px 5px rgba(34, 21, 42, 0.24));
+}
+
+/* Die-cut rounded-shoulder paper index tab connected flush along the right edge into the page */
+.bookmark-paper-btn {
+  border-radius: 12px 0 0 12px;
+  clip-path: polygon(
+    10px 0%,
+    100% 0%,
+    100% 100%,
+    10px 100%,
+    0% calc(100% - 14px),
+    0% 14px
+  );
+  transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1), color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bookmark-spine-text {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+/* Tactile bottom ribbon bookmark tab (mobile) */
+.bookmark-bottom-wrap {
+  filter: drop-shadow(0 -2px 3px rgba(34, 21, 42, 0.22));
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), filter 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bookmark-bottom-btn {
+  clip-path: polygon(
+    0% 11px,
+    50% 0%,
+    100% 11px,
+    100% 100%,
+    0% 100%
+  );
+}
+
+/* 1.5s ease-in-out opening page animation hinged from the RIGHT spine */
+.page-turn-stage {
+  perspective: 1800px;
+  overflow: hidden;
+  border-radius: 14px 6px 6px 14px;
+}
+
+@keyframes journal-page-open {
+  0% {
+    opacity: 0.25;
+    transform: rotateY(10deg) translateX(6px);
+  }
+  55% {
+    opacity: 0.92;
+    transform: rotateY(2deg) translateX(1px);
+  }
+  100% {
+    opacity: 1;
+    transform: rotateY(0deg) translateX(0);
+  }
+}
+
+.page-open-anim {
+  transform-origin: right center;
+  animation: journal-page-open 1.5s ease-in-out both;
+  will-change: transform, opacity;
+}
+
+/* Tactile stationery paper backgrounds (warm cream) */
 .paper-dots {
-  background-color: #FCFBF8;
-  background-image: radial-gradient(#CFCBC0 1.05px, transparent 1.05px);
+  background-color: #FCF7EC;
+  background-image: radial-gradient(#CEC3AE 1.05px, transparent 1.05px);
   background-size: 20px 20px;
 }
 
 .paper-lined {
-  background-color: #FCFBF8;
-  background-image: linear-gradient(to bottom, transparent 27px, #E6E2D8 28px);
+  background-color: #FCF7EC;
+  background-image: linear-gradient(to bottom, transparent 27px, #E4DAC6 28px);
   background-size: 100% 28px;
 }
 
 .paper-grid {
-  background-color: #FCFBF8;
+  background-color: #FCF7EC;
   background-image:
-    linear-gradient(to right, #EBE8DF 1px, transparent 1px),
-    linear-gradient(to bottom, #EBE8DF 1px, transparent 1px);
+    linear-gradient(to right, #E7DEC9 1px, transparent 1px),
+    linear-gradient(to bottom, #E7DEC9 1px, transparent 1px);
   background-size: 22px 22px;
 }
 
 .paper-plain {
-  background-color: #FCFBF8;
+  background-color: #FCF7EC;
 }
 
 /* Rich text editor styling */
 .journal-prose:empty::before {
   content: attr(data-placeholder);
-  color: #959288;
+  color: #93887A;
   pointer-events: none;
 }
 
@@ -77,7 +253,7 @@ body {
   font-size: 1.35rem;
   font-weight: 600;
   line-height: 1.3;
-  color: #242422;
+  color: #262129;
   margin-top: 0.75rem;
   margin-bottom: 0.35rem;
 }
@@ -102,8 +278,8 @@ body {
 .journal-prose blockquote {
   font-family: var(--font-display);
   font-style: italic;
-  color: #4D4B45;
-  background: #F4F2EC;
+  color: #4D4450;
+  background: #F4ECDB;
   padding: 0.65rem 0.95rem;
   border-radius: 0.5rem;
   margin: 0.5rem 0;

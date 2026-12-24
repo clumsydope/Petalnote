@@ -834,3 +834,37 @@ export function getTasksAndBacklogForDate(
   const backlogItems = backlog.filter((b) => b.scheduledDate === dateKey);
   return { projectTasks, backlogItems };
 }
+
+export const DIARY_TITLE_PROMPTS = {
+  future: [
+    'What do you plan for this date',
+    'What are you looking forward to on this date',
+    'What gentle plans fit this date',
+  ],
+  past: [
+    'What was happening that day',
+    'How do you feel that day',
+    'How was that day experience',
+  ],
+  today: [
+    'How do you feel today',
+    'What is on your mind today',
+    'What quiet moment stood out today',
+  ],
+} as const;
+
+export function getDiaryTitlePlaceholder(
+  dateKey: string,
+  todayKey: string,
+  randomValue = Math.random(),
+): string {
+  const pool =
+    dateKey > todayKey
+      ? DIARY_TITLE_PROMPTS.future
+      : dateKey < todayKey
+        ? DIARY_TITLE_PROMPTS.past
+        : DIARY_TITLE_PROMPTS.today;
+  const clamped = Math.min(Math.max(randomValue, 0), 0.999999);
+  return pool[Math.floor(clamped * pool.length)];
+}
+

@@ -60,6 +60,7 @@ import {
   formatDateKey,
   getAnchorPoint,
   getDayDisplayLabel,
+  getDiaryTitlePlaceholder,
   MOOD_META,
   normalizeArrowStyle,
   reorderCanvasLayer,
@@ -131,6 +132,10 @@ export const DailyEntryView: React.FC<DailyEntryViewProps> = ({
 }) => {
   const todayKey = useMemo(() => formatDateKey(new Date()), []);
   const dateInfo = useMemo(() => getDayDisplayLabel(dateKey), [dateKey]);
+  const titlePlaceholder = useMemo(
+    () => getDiaryTitlePlaceholder(dateKey, todayKey),
+    [dateKey, todayKey],
+  );
 
   const editorRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLDivElement>(null);
@@ -633,7 +638,7 @@ export const DailyEntryView: React.FC<DailyEntryViewProps> = ({
             type="text"
             value={entry.title}
             onChange={(e) => onUpdateEntry((prev) => ({ ...prev, title: e.target.value }))}
-            placeholder="Give today's page a title..."
+            placeholder={titlePlaceholder}
             aria-label="Diary entry title"
             className="flex-1 bg-transparent font-display text-lg md:text-xl font-medium text-[#242422] placeholder:text-[#98958B] border-b border-transparent focus:border-[#3F6A58] focus:outline-none py-1"
           />

@@ -4,10 +4,12 @@ import {
   addDaysToKey,
   calculateProjectProgress,
   computeArrowPath,
+  DIARY_TITLE_PROMPTS,
   filterBacklog,
   findBestAnchors,
   getAnchorPoint,
   getDateColorInfo,
+  getDiaryTitlePlaceholder,
   getMonthGrid,
   getMonthSummary,
   instantiateTemplate,
@@ -354,4 +356,23 @@ test('backlog preset migration, categoryId filter, and category removal work cle
   const cleaned = removeCategoryFromBacklog(migrated.backlog, 'blcat-book');
   assert.equal(cleaned[0].categoryId, undefined);
 });
+
+test('getDiaryTitlePlaceholder returns randomized matching prompts for future, past, and today', () => {
+  const today = '2026-12-23';
+
+  const futurePool: readonly string[] = DIARY_TITLE_PROMPTS.future;
+  assert.equal(getDiaryTitlePlaceholder('2026-12-24', today, 0), 'What do you plan for this date');
+  assert.ok(futurePool.includes(getDiaryTitlePlaceholder('2027-01-05', today, 0.7)));
+
+  const pastPool: readonly string[] = DIARY_TITLE_PROMPTS.past;
+  assert.equal(getDiaryTitlePlaceholder('2026-12-22', today, 0), 'What was happening that day');
+  assert.equal(getDiaryTitlePlaceholder('2026-12-22', today, 0.4), 'How do you feel that day');
+  assert.equal(getDiaryTitlePlaceholder('2026-12-22', today, 0.9), 'How was that day experience');
+  assert.ok(pastPool.includes(getDiaryTitlePlaceholder('2026-12-01', today, 0.5)));
+
+  const todayPool: readonly string[] = DIARY_TITLE_PROMPTS.today;
+  assert.equal(getDiaryTitlePlaceholder(today, today, 0), 'How do you feel today');
+  assert.ok(todayPool.includes(getDiaryTitlePlaceholder(today, today, 0.6)));
+});
+
 

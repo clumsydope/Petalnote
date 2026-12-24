@@ -792,7 +792,7 @@ export const LinearPlannerView: React.FC<LinearPlannerViewProps> = ({
                         }`}
                       >
                         <td colSpan={totalColCount + 1} className="p-0">
-                          <div className="sticky left-0 flex flex-wrap items-center justify-between gap-3 px-3 py-2.5 w-full max-w-[calc(100vw-34px)] md:max-w-[calc(100vw-50px)] xl:max-w-[1310px]">
+                          <div className="sticky left-0 flex flex-wrap items-center justify-between gap-3 px-3 py-2.5 w-full max-w-[calc(100vw-34px)] md:max-w-[calc(100vw-210px)] xl:max-w-[1220px]">
                             <div className="flex items-center gap-2.5 min-w-0">
                               <button
                                 type="button"

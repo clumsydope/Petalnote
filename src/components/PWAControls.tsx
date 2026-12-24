@@ -32,8 +32,8 @@ export const PWAInstallButton: React.FC<{ onOpenBackup?: () => void; compact?: b
       <button
         type="button"
         onClick={handleClick}
-        className={`inline-flex items-center justify-center gap-2 rounded-lg bg-[#3F6A58] text-white font-medium transition-colors hover:bg-[#2F5244] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3F6A58] whitespace-nowrap shrink-0 cursor-pointer ${
-          compact ? 'px-3 py-2 text-xs min-h-[40px]' : 'px-4 py-2 text-sm'
+        className={`inline-flex items-center justify-center gap-2 rounded-lg bg-[#FCF7EC]/14 border border-[#FCF7EC]/30 text-[#FCF7EC] font-medium transition-colors hover:bg-[#FCF7EC]/22 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FCF7EC] whitespace-nowrap shrink-0 cursor-pointer ${
+          compact ? 'px-3 py-1.5 text-xs min-h-[36px]' : 'px-3.5 py-2 text-xs'
         }`}
         aria-label={isInstallable ? 'Install PetalNote App' : 'Backup and App'}
       >
