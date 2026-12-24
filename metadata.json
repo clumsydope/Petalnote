@@ -1,0 +1,6 @@
+{
+  "name": "PetalNote",
+  "description": "A tactile daily journal, scrapbook mindmap editor, color-coded calendar, linear project planner, and backlog built for desktop and Android.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

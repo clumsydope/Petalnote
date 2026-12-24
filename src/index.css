@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-paper: #F7F6F2;
+  --color-surface: #FFFFFF;
+  --color-stone: #ECEAE4;
+  --color-line: #DEDCD4;
+  --color-ink: #242422;
+  --color-ink-muted: #66645D;
+  --color-sage: #3F6A58;
+  --color-sage-dark: #2F5244;
+  --color-sage-soft: #E8F0EC;
+}
+
+:root {
+  color-scheme: light;
+  font-family: var(--font-sans);
+  background-color: #F7F6F2;
+  color: #242422;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile stationery paper backgrounds */
+.paper-dots {
+  background-color: #FCFBF8;
+  background-image: radial-gradient(#CFCBC0 1.05px, transparent 1.05px);
+  background-size: 20px 20px;
+}
+
+.paper-lined {
+  background-color: #FCFBF8;
+  background-image: linear-gradient(to bottom, transparent 27px, #E6E2D8 28px);
+  background-size: 100% 28px;
+}
+
+.paper-grid {
+  background-color: #FCFBF8;
+  background-image:
+    linear-gradient(to right, #EBE8DF 1px, transparent 1px),
+    linear-gradient(to bottom, #EBE8DF 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.paper-plain {
+  background-color: #FCFBF8;
+}
+
+/* Rich text editor styling */
+.journal-prose:empty::before {
+  content: attr(data-placeholder);
+  color: #959288;
+  pointer-events: none;
+}
+
+.journal-prose h2 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #242422;
+  margin-top: 0.75rem;
+  margin-bottom: 0.35rem;
+}
+
+.journal-prose p {
+  margin-bottom: 0.5rem;
+  line-height: 1.65;
+}
+
+.journal-prose ul {
+  list-style-type: disc;
+  padding-left: 1.35rem;
+  margin-bottom: 0.5rem;
+}
+
+.journal-prose ol {
+  list-style-type: decimal;
+  padding-left: 1.35rem;
+  margin-bottom: 0.5rem;
+}
+
+.journal-prose blockquote {
+  font-family: var(--font-display);
+  font-style: italic;
+  color: #4D4B45;
+  background: #F4F2EC;
+  padding: 0.65rem 0.95rem;
+  border-radius: 0.5rem;
+  margin: 0.5rem 0;
+}
+
+.journal-prose mark {
+  background-color: #F6E6A9;
+  color: #242422;
+  padding: 0.05rem 0.25rem;
+  border-radius: 0.2rem;
+}
+
+.journal-prose input[type="checkbox"] {
+  accent-color: #3F6A58;
+  width: 1rem;
+  height: 1rem;
+  margin-right: 0.45rem;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+/* Safe area padding for Android/iOS bottom nav */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Soft reduced-motion friendly transitions */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
